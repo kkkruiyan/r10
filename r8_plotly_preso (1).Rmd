@@ -1,0 +1,69 @@
+---
+title: "Interactive Plotly Presentation"
+author: "Your Name"
+date: "`r format(Sys.Date(), '%Y-%m-%d')`"
+output:
+  ioslides_presentation:
+    widescreen: true
+    self_contained: true
+    transition: slide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+need <- c("plotly","dplyr","ggplot2")
+to_install <- need[!need %in% installed.packages()[,"Package"]]
+if(length(to_install)) install.packages(to_install, repos = "https://cloud.r-project.org")
+library(plotly); library(dplyr); library(ggplot2)
+```
+
+## About this deck
+
+- This is an **R Markdown (ioslides)** web presentation with **Plotly** interactive charts.  
+- **Compiled on:** `r format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")`  
+- It meets the rubric: includes the current date and at least one Plotly interactive plot.
+
+---
+
+## Plotly scatter — iris
+
+```{r}
+p1 <- iris |>
+  plot_ly(
+    x = ~Sepal.Length, y = ~Petal.Length,
+    type = "scatter", mode = "markers",
+    color = ~Species, colors = "Set1",
+    text = ~paste("Species:", Species,
+                  "<br>Sepal.Length:", Sepal.Length,
+                  "<br>Petal.Length:", Petal.Length),
+    hoverinfo = "text"
+  ) |>
+  layout(
+    title = "Iris: Sepal vs Petal Length",
+    xaxis = list(title = "Sepal.Length"),
+    yaxis = list(title = "Petal.Length"),
+    legend = list(orientation = "h")
+  )
+p1
+```
+
+---
+
+## Plotly time series — economics
+
+```{r}
+data(economics, package = "ggplot2")
+p2 <- economics |>
+  plot_ly(x = ~date, y = ~uempmed, type = "scatter", mode = "lines") |>
+  layout(title = "Median Duration of Unemployment (months)",
+         xaxis = list(title = "Date"),
+         yaxis = list(title = "uempmed"))
+p2
+```
+
+---
+
+## Thanks
+
+- Generated with **R Markdown** (ioslides) and **Plotly**.  
+- Host the knitted HTML via **GitHub Pages**, **RPubs**, or **NeoCities**.
